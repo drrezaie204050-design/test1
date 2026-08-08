@@ -1,0 +1,512 @@
+<style>
+  /* =========================================
+     Zarin Danesh Sahand - Technical Products Matrix (RTL - Light Theme)
+     UI/UX: Real Product Catalog Vibe & Spacing Fixed
+     ========================================= */
+
+  :root {
+    --chem-cyan: #00b8d4; 
+    --chem-blue: #0055FF;
+    --chem-bg-light: #f8fafc; 
+    --chem-text-dark: #0f172a;
+    --chem-text-muted: #475569;
+    --card-bg-idle: #ffffff;
+    --card-border: #e2e8f0;
+    --elementor-font: 'YOUR_ELEMENTOR_FONT_NAME', 'IRANSans-Black', 'IRANSans', sans-serif;
+    --tech-font: 'Inter', Tahoma, Arial, sans-serif;
+  }
+
+  .zds-products-section {
+    direction: rtl;
+    font-family: var(--elementor-font) !important;
+    background-color: var(--chem-bg-light);
+    position: relative;
+    z-index: 10; 
+    
+    width: 100vw !important;
+    left: 50% !important;
+    right: 50% !important;
+    margin-left: -50vw !important;
+    margin-right: -50vw !important;
+    
+    margin-top: -40px !important; 
+    /* 🛠 کاهش فاصله بالا برای بالا کشیدن هدر */
+    padding-top: 80px; 
+    /* 🛠 کاهش فاصله پایین به حداقل ممکن (با احتساب اورلپ سکشن بعدی) */
+    padding-bottom: 60px;
+    padding-left: 20px;
+    padding-right: 20px;
+    border-top: none !important;
+    
+    background-image: 
+      linear-gradient(rgba(0, 85, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 85, 255, 0.03) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .zds-products-section * {
+    font-family: var(--elementor-font) !important;
+  }
+
+  .tech-spec-en {
+    font-family: var(--tech-font) !important;
+    direction: ltr;
+    display: inline-block;
+    letter-spacing: 0.5px;
+  }
+
+  .zds-products-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* --- هدر سکشن --- */
+  .zds-section-header {
+    text-align: center;
+    /* 🛠 کاهش فاصله بین هدر و کارت‌ها */
+    margin-bottom: 45px;
+  }
+
+  .zds-section-subtitle {
+    color: var(--chem-blue);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .zds-section-subtitle::before, .zds-section-subtitle::after {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 2px;
+    background: var(--chem-blue);
+    opacity: 0.3;
+  }
+
+  .zds-section-title {
+    color: var(--chem-text-dark);
+    font-size: 36px;
+    font-weight: 900;
+    margin: 0;
+  }
+
+  /* --- گرید محصولات --- */
+  .zds-products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  /* --- طراحی کارت محصول (B2B Catalog Style) --- */
+  .zds-product-card {
+    background: var(--card-bg-idle);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    text-decoration: none;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  }
+
+  .zds-product-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: #e2e8f0;
+    transition: background 0.4s ease;
+    z-index: 10;
+  }
+
+  .zds-product-card:hover {
+    transform: translateY(-6px);
+    border-color: #cbd5e1;
+    box-shadow: 0 20px 45px rgba(0, 85, 255, 0.08);
+  }
+
+  .zds-product-card:hover::before {
+    background: var(--chem-blue);
+  }
+
+  /* بخش تصویر */
+  .zds-card-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background: #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .zds-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+  }
+
+  .zds-product-card:hover .zds-card-image {
+    transform: scale(1.05);
+  }
+
+  .zds-image-tech-overlay {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 5;
+  }
+
+  .tech-badge {
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--chem-blue);
+    font-size: 10px;
+    font-weight: 900;
+    padding: 6px 12px;
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* محتوای کارت */
+  .zds-card-content {
+    padding: 22px 25px 25px 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  
+  /* تگ دسته‌بندی بالای عنوان */
+  .zds-cat-label {
+    font-size: 11px;
+    color: #94a3b8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    font-family: var(--tech-font) !important;
+  }
+
+  .zds-card-title {
+    color: var(--chem-text-dark);
+    font-size: 20px;
+    font-weight: 900;
+    margin: 0 0 15px 0;
+    transition: color 0.3s ease;
+  }
+
+  .zds-product-card:hover .zds-card-title {
+    color: var(--chem-blue);
+  }
+
+  /* استایل متون (تفکیک موبایل و دسکتاپ) */
+  .zds-desc-desktop {
+    color: var(--chem-text-muted);
+    font-size: 13.5px;
+    line-height: 1.8;
+    margin: 0 0 20px 0;
+    text-align: justify;
+    display: block;
+  }
+
+  .zds-desc-mobile {
+    display: none; 
+    color: var(--chem-text-muted);
+  }
+
+  /* باکس‌های مشخصات فنی */
+  .zds-tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 25px;
+  }
+
+  .zds-tech-box {
+    background: #f8fafc;
+    border: 1px solid #f1f5f9;
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .zds-tech-box .tech-label {
+    font-size: 10.5px;
+    color: #64748b;
+  }
+
+  .zds-tech-box .tech-val {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--chem-text-dark);
+  }
+
+  /* دکمه محصول */
+  .zds-btn-product {
+    background: #f1f5f9;
+    color: var(--chem-blue);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    transition: all 0.3s ease;
+  }
+
+  .zds-product-card:hover .zds-btn-product {
+    background: var(--chem-blue);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 85, 255, 0.2);
+  }
+
+  .zds-btn-product svg {
+    transition: transform 0.3s ease;
+  }
+
+  .zds-product-card:hover .zds-btn-product svg {
+    transform: translateX(-5px);
+  }
+
+  /* =========================================
+     ریسپانسیو موبایل
+     ========================================= */
+  @media (max-width: 1024px) {
+    .zds-products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .zds-products-section {
+      /* 🛠 کاهش فواصل در موبایل */
+      padding-top: 50px;
+      padding-bottom: 40px;
+    }
+    
+    .zds-section-title {
+      font-size: 22px;
+    }
+
+    .zds-section-header {
+      margin-bottom: 30px;
+    }
+
+    .zds-products-grid {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .zds-product-card {
+      flex-direction: row; 
+      align-items: stretch;
+      min-height: 145px; 
+      border-radius: 12px;
+    }
+
+    .zds-product-card::before {
+      width: 4px;
+      height: 100%;
+      top: 0; left: auto; right: 0;
+    }
+
+    .zds-card-image-wrapper {
+      width: 115px; 
+      height: auto;
+      flex-shrink: 0;
+      border-bottom: none;
+      border-left: 1px solid var(--card-border);
+    }
+
+    .zds-image-tech-overlay {
+      display: none; 
+    }
+
+    .zds-card-content {
+      padding: 15px;
+      justify-content: center;
+      flex-grow: 1; 
+    }
+
+    .zds-cat-label {
+      font-size: 9.5px;
+      margin-bottom: 4px;
+    }
+
+    .zds-card-title {
+      font-size: 15.5px;
+      margin: 0 0 8px 0;
+    }
+
+    .zds-desc-desktop {
+      display: none !important; 
+    }
+
+    .zds-desc-mobile {
+      display: block !important; 
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 0 0 12px 0;
+    }
+
+    .zds-tech-grid {
+      display: none; 
+    }
+
+    .zds-btn-product {
+      padding: 8px 12px;
+      font-size: 11.5px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid #e2e8f0;
+      margin-top: auto; 
+    }
+    
+    .zds-btn-product svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+</style>
+
+<section class="zds-products-section" id="materials-matrix">
+  <div class="zds-products-container">
+    
+    <div class="zds-section-header">
+      <div class="zds-section-subtitle">دپارتمان مهندسی مواد</div>
+      <h2 class="zds-section-title">ماتریس تخصصی پلیمر و الاستومر</h2>
+    </div>
+
+    <div class="zds-products-grid">
+      
+      <!-- محصول 1: Polyester Polyol -->
+      <a href="#polyol" class="zds-product-card">
+        <div class="zds-card-image-wrapper">
+          <img src="http://zarindanesh.com/wp-content/uploads/2026/08/test-image.jpg" alt="Polyester Polyol" class="zds-card-image">
+          <div class="zds-image-tech-overlay">
+            <span class="tech-badge tech-spec-en">P-SERIES</span>
+          </div>
+        </div>
+        
+        <div class="zds-card-content">
+          <div class="zds-cat-label">Base Polymer / Polyol</div>
+          <h3 class="zds-card-title">پلی‌استر پلی‌اول</h3>
+          
+          <p class="zds-desc-desktop">
+            سنتز شده در راکتورهای کنترل‌شونده با همزن‌های تخصصی جهت ایجاد توزیع یکنواخت وزن مولکولی. دارای پارامترهای کالیبره‌شده، مناسب تولید فوم‌های ساختاری و الاستومر.
+          </p>
+          <p class="zds-desc-mobile">
+            پایه فوم و الاستومر صنعتی با کالیبراسیون دقیق OHV و توزیع وزن یکنواخت.
+          </p>
+          
+          <div class="zds-tech-grid">
+            <div class="zds-tech-box">
+              <span class="tech-label">کنترل هیدروکسیل</span>
+              <span class="tech-val tech-spec-en">OHV Calibrated</span>
+            </div>
+            <div class="zds-tech-box">
+              <span class="tech-label">ویسکوزیته</span>
+              <span class="tech-val tech-spec-en">Kink-Free Flow</span>
+            </div>
+          </div>
+
+          <div class="zds-btn-product">
+            مشاهده گریدها و TDS
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- محصول 2: PU Systems -->
+      <a href="#pu" class="zds-product-card">
+        <div class="zds-card-image-wrapper">
+          <img src="http://zarindanesh.com/wp-content/uploads/2026/08/test-image.jpg" alt="PU Systems" class="zds-card-image">
+          <div class="zds-image-tech-overlay">
+            <span class="tech-badge tech-spec-en">PU-BLEND</span>
+          </div>
+        </div>
+        
+        <div class="zds-card-content">
+          <div class="zds-cat-label">2-Component System</div>
+          <h3 class="zds-card-title">سیستم‌های پلی‌اورتان</h3>
+          
+          <p class="zds-desc-desktop">
+            فرمولاسیون دوجزئی (ایزوسیانات و پلی‌اول) با قابلیت تنظیم دقیق زمان‌های واکنش. توسعه‌یافته برای کاربردهای ایزولاسیون حرارتی صنعتی و تولید قطعات با مقاومت بالا.
+          </p>
+          <p class="zds-desc-mobile">
+            سیستم دوجزئی با قابلیت تنظیم دقیق سلول‌ها؛ ویژه قطعات صنعتی و ایزولاسیون.
+          </p>
+          
+          <div class="zds-tech-grid">
+            <div class="zds-tech-box">
+              <span class="tech-label">مورفولوژی</span>
+              <span class="tech-val tech-spec-en">Closed-Cell</span>
+            </div>
+            <div class="zds-tech-box">
+              <span class="tech-label">واکنش‌پذیری</span>
+              <span class="tech-val tech-spec-en">NCO Optimized</span>
+            </div>
+          </div>
+
+          <div class="zds-btn-product">
+            مشاهده گریدها و TDS
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </div>
+        </div>
+      </a>
+
+      <!-- محصول 3: TPU Elastomers -->
+      <a href="#tpu" class="zds-product-card">
+        <div class="zds-card-image-wrapper">
+          <img src="http://zarindanesh.com/wp-content/uploads/2026/08/test-image.jpg" alt="TPU" class="zds-card-image">
+          <div class="zds-image-tech-overlay">
+            <span class="tech-badge tech-spec-en">T-ELASTOMER</span>
+          </div>
+        </div>
+        
+        <div class="zds-card-content">
+          <div class="zds-cat-label">Thermoplastic Elastomer</div>
+          <h3 class="zds-card-title">ترموپلاستیک پلی‌اورتان</h3>
+          
+          <p class="zds-desc-desktop">
+            فرآوری شده از طریق فناوری پیشرفته اکستروژن دو مارپیچ جهت تضمین همگنی مذاب. ارائه مقاومت کششی ماکزیمم و پایداری در برابر حلال‌های خورنده صنعتی.
+          </p>
+          <p class="zds-desc-mobile">
+            تولیدشده با اکستروژن دو مارپیچ؛ دارای مقاومت کششی و پایداری شیمیایی ماکزیمم.
+          </p>
+          
+          <div class="zds-tech-grid">
+            <div class="zds-tech-box">
+              <span class="tech-label">فناوری فرآوری</span>
+              <span class="tech-val tech-spec-en">Twin-Screw</span>
+            </div>
+            <div class="zds-tech-box">
+              <span class="tech-label">گرید سختی</span>
+              <span class="tech-val tech-spec-en">Shore A/D</span>
+            </div>
+          </div>
+
+          <div class="zds-btn-product">
+            مشاهده گریدها و TDS
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
